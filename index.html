@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منو توصیف کن 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  font-family:Vazirmatn,sans-serif;
+  background:linear-gradient(135deg,#ffe4ef,#eee5ff);
+  color:#51405f;
+}
+
+.card {
+  width:100%;
+  max-width:500px;
+  padding:35px 25px;
+  background:white;
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 15px 50px #8e6e9b30;
+}
+
+.tag {
+  color:#a14d79;
+  background:#ffe9f2;
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+h1 {
+  font-size:29px;
+  line-height:1.8;
+  margin-top:25px;
+}
+
+p {
+  color:#92839b;
+  line-height:2;
+}
+
+textarea {
+  width:100%;
+  height:140px;
+  padding:15px;
+  border:2px solid #f0dfef;
+  border-radius:17px;
+  font-family:inherit;
+  font-size:15px;
+  resize:vertical;
+  outline:none;
+}
+
+textarea:focus {
+  border-color:#c49bdc;
+}
+
+button {
+  width:100%;
+  margin-top:18px;
+  padding:14px;
+  border:0;
+  border-radius:15px;
+  background:linear-gradient(100deg,#e99cbd,#a994e6);
+  color:white;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#message {
+  margin-top:18px;
+  line-height:2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<span class="tag">یک سؤال کوچولو 💌</span>
+
+<h1>
+اگه بخوای منو توی یک جمله توصیف کنی، چی می‌گی؟
+</h1>
+
+<p>
+نظرت رو صادقانه بنویس؛
+هر جوابی برای من ارزشمنده! 💗
+</p>
+
+<form id="answerForm">
+
+<textarea
+id="answer"
+name="answer"
+maxlength="500"
+placeholder="من تو رو این‌طوری توصیف می‌کنم که..."
+required></textarea>
+
+<button type="submit" id="send">
+ارسال پاسخ ✨
+</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+const SCRIPT_URL = "لینک_WEB_APP_خودت";
+
+const form = document.getElementById("answerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("send");
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const answer = document.getElementById("answer").value.trim();
+
+  if (!answer) return;
+
+  if (SCRIPT_URL === "لینک_WEB_APP_خودت") {
+    message.textContent = "اتصال فرم هنوز تنظیم نشده است.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "در حال ارسال...";
+
+  try {
+    const data = new URLSearchParams();
+    data.append("answer", answer);
+
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: data,
+      mode: "no-cors"
+    });
+
+    message.textContent = "پاسخت ارسال شد! ممنون از نظرت 💗";
+    form.reset();
+
+  } catch (error) {
+    message.textContent = "ارسال انجام نشد. دوباره تلاش کن.";
+  }
+
+  button.disabled = false;
+  button.textContent = "ارسال پاسخ ✨";
+
+});
+
+</script>
+
+</body>
+</html>
